@@ -1,0 +1,54 @@
+{
+  "name": "Player",
+  "type": "object",
+  "properties": {
+    "rank": {
+      "type": "number",
+      "description": "Player ranking position"
+    },
+    "name": {
+      "type": "string",
+      "description": "Player full name"
+    },
+    "nickname": {
+      "type": "string",
+      "description": "Player nickname or alias"
+    },
+    "nationality": {
+      "type": "string",
+      "description": "Player nationality"
+    },
+    "position": {
+      "type": "string",
+      "description": "Player position on the field"
+    },
+    "clubs": {
+      "type": "string",
+      "description": "Clubs played in Brazil"
+    },
+    "goals": {
+      "type": "number",
+      "description": "Total goals scored in Brazil"
+    },
+    "matches": {
+      "type": "number",
+      "description": "Total matches played in Brazil"
+    },
+    "titles": {
+      "type": "string",
+      "description": "Titles won in Brazil"
+    },
+    "description": {
+      "type": "string",
+      "description": "Player biography and achievements"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Player image URL"
+    }
+  },
+  "required": [
+    "rank",
+    "name"
+  ]
+}

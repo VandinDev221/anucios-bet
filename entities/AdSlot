@@ -1,0 +1,68 @@
+{
+  "name": "AdSlot",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name/label for this ad slot"
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "hero",
+        "between_players",
+        "sidebar",
+        "footer",
+        "popup_overlay",
+        "sticky_bottom"
+      ],
+      "description": "Where this ad appears"
+    },
+    "after_player_rank": {
+      "type": "number",
+      "description": "Show this ad after which player rank (for between_players type)"
+    },
+    "popup_delay_seconds": {
+      "type": "number",
+      "description": "Seconds to wait before showing the popup (for popup_overlay type)",
+      "default": 3
+    },
+    "popup_scroll_percent": {
+      "type": "number",
+      "description": "Show popup after scrolling this % of the page (0 = use delay instead)",
+      "default": 0
+    },
+    "ad_code": {
+      "type": "string",
+      "description": "HTML/script code for the ad"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this ad slot is enabled"
+    },
+    "ad_type": {
+      "type": "string",
+      "enum": [
+        "banner",
+        "native",
+        "video",
+        "custom_html"
+      ],
+      "default": "banner",
+      "description": "Type of advertisement"
+    },
+    "fallback_image_url": {
+      "type": "string",
+      "description": "Fallback image if ad fails to load"
+    },
+    "fallback_link": {
+      "type": "string",
+      "description": "Fallback link URL"
+    }
+  },
+  "required": [
+    "name",
+    "position"
+  ]
+}
