@@ -31,6 +31,16 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const login = async (email, password) => {
+    const loggedUser = await api.auth.loginViaEmailPassword(email, password);
+    setUser(loggedUser);
+    setIsAuthenticated(true);
+    setAuthError(null);
+    setAuthChecked(true);
+    setIsLoadingAuth(false);
+    return loggedUser;
+  };
+
   const logout = (shouldRedirect = true) => {
     setUser(null);
     setIsAuthenticated(false);
@@ -55,6 +65,7 @@ export const AuthProvider = ({ children }) => {
       authError,
       appPublicSettings,
       authChecked,
+      login,
       logout,
       navigateToLogin,
       checkUserAuth,

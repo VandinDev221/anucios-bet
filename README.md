@@ -20,7 +20,7 @@ VITE_ADMIN_EMAIL=admin@local.dev
 VITE_ADMIN_PASSWORD=admin123
 ```
 
-Login em `/login` — o site público (`/` e `/admin/ads`) funciona sem autenticação.
+Login em `/#/login`. O painel de anúncios fica protegido em `/#/admin/ads`.
 
 ### O que mudou
 

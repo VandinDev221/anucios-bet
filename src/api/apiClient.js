@@ -38,6 +38,10 @@ function localAuthError(message, status = 401) {
   return error;
 }
 
+function navigateTo(path) {
+  window.location.hash = path;
+}
+
 export const api = {
   entities: {
     Player: {
@@ -93,12 +97,12 @@ export const api = {
     logout: (redirectUrl) => {
       clearAuth();
       if (redirectUrl) {
-        window.location.href = '/login';
+        navigateTo('/login');
       }
     },
     redirectToLogin: (returnUrl) => {
       const params = returnUrl ? `?return=${encodeURIComponent(returnUrl)}` : '';
-      window.location.href = `/login${params}`;
+      navigateTo(`/login${params}`);
     },
     loginWithProvider: () => {
       throw new Error('Login com Google não disponível no modo local');
