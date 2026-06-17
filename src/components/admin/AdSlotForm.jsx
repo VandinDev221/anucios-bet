@@ -76,7 +76,7 @@ export default function AdSlotForm({ adSlot, onSave, onCancel }) {
             <Input
               type="number"
               min={1}
-              max={25}
+              max={15}
               value={form.after_player_rank}
               onChange={(e) => setForm({ ...form, after_player_rank: parseInt(e.target.value) || 1 })}
               className="bg-secondary border-border font-mono w-32"

@@ -13,7 +13,7 @@ export default function PlayerCard({ player, index }) {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6 }}
-      className="relative w-full min-h-[80vh] md:min-h-screen flex items-center overflow-hidden"
+      className="relative w-full min-h-[55vh] flex items-center overflow-hidden"
     >
       {/* Background decorative elements */}
       <div className="absolute inset-0 pointer-events-none">
@@ -27,14 +27,14 @@ export default function PlayerCard({ player, index }) {
         </div>
       </div>
 
-      <div className={`relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 py-16 flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8 md:gap-16`}>
+      <div className={`relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 py-12 flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8 md:gap-12`}>
         {/* Player Image */}
         <motion.div
           initial={{ opacity: 0, x: isEven ? -40 : 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="w-full md:w-2/5 flex-shrink-0"
+          className="w-full md:w-1/3 flex-shrink-0"
         >
           <div className="relative aspect-[3/4] overflow-hidden">
             <img
@@ -59,7 +59,7 @@ export default function PlayerCard({ player, index }) {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="w-full md:w-3/5"
+          className="w-full md:w-2/3"
         >
           {/* Nationality tag */}
           <div className="flex items-center gap-3 mb-4">
@@ -70,7 +70,7 @@ export default function PlayerCard({ player, index }) {
           </div>
 
           {/* Player Name */}
-          <h2 className="font-heading font-black text-3xl md:text-5xl lg:text-6xl uppercase leading-[0.95] tracking-tight mb-6">
+          <h2 className="font-heading font-black text-3xl md:text-5xl uppercase leading-[0.95] tracking-tight mb-6">
             {player.name}
           </h2>
 
@@ -100,18 +100,9 @@ export default function PlayerCard({ player, index }) {
             </div>
           </div>
 
-          {/* Description */}
-          <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-            {player.description}
+          <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
+            Espaço editorial reduzido para priorizar a entrega dos anúncios.
           </p>
-
-          {/* Titles */}
-          {player.titles && player.titles !== '-' && (
-            <div className="flex items-start gap-3">
-              <span className="font-mono text-xs text-primary tracking-widest uppercase whitespace-nowrap mt-0.5">Títulos:</span>
-              <span className="font-body text-sm text-foreground/80">{player.titles}</span>
-            </div>
-          )}
         </motion.div>
       </div>
     </motion.div>

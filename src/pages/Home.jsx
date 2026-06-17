@@ -9,7 +9,6 @@ import SiteHeader from '@/components/home/SiteHeader';
 import SiteFooter from '@/components/home/SiteFooter';
 import PopupAdOverlay from '@/components/home/PopupAdOverlay';
 import StickyBottomAd from '@/components/home/StickyBottomAd';
-import RelatedArticles from '@/components/home/RelatedArticles';
 
 export default function Home() {
   const { data: dbPlayers } = useQuery({
@@ -29,9 +28,9 @@ export default function Home() {
     if (dbPlayers.length > 0) {
       const dbMap = {};
       dbPlayers.forEach(p => { dbMap[p.rank] = p; });
-      return PLAYERS_DATA.map(p => dbMap[p.rank] || p).sort((a, b) => a.rank - b.rank);
+      return PLAYERS_DATA.map(p => dbMap[p.rank] || p).sort((a, b) => a.rank - b.rank).slice(0, 15);
     }
-    return PLAYERS_DATA;
+    return PLAYERS_DATA.slice(0, 15);
   }, [dbPlayers]);
 
   // Build ad map: after_player_rank -> adSlot
@@ -86,8 +85,6 @@ export default function Home() {
       {footerAds.map(ad => (
         <AdBlock key={ad.id} adSlot={ad} />
       ))}
-
-      <RelatedArticles />
 
       <SiteFooter />
       <PopupAdOverlay adSlots={adSlots} />

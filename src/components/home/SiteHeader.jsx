@@ -33,9 +33,6 @@ export default function SiteHeader() {
           <Link to="/" className="font-mono text-xs tracking-widest text-muted-foreground hover:text-primary transition-colors uppercase">
             Ranking
           </Link>
-          <Link to="/admin/ads" className="font-mono text-xs tracking-widest text-muted-foreground hover:text-primary transition-colors uppercase">
-            Config
-          </Link>
         </nav>
 
         <button
@@ -62,13 +59,6 @@ export default function SiteHeader() {
                 className="font-mono text-sm tracking-widest text-foreground uppercase"
               >
                 Ranking
-              </Link>
-              <Link
-                to="/admin/ads"
-                onClick={() => setMenuOpen(false)}
-                className="font-mono text-sm tracking-widest text-foreground uppercase"
-              >
-                Configurar Anúncios
               </Link>
             </nav>
           </motion.div>
