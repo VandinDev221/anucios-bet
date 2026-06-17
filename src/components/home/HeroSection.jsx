@@ -1,19 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-const HERO_IMG = "https://images.unsplash.com/photo-1459865269847-fbbfc97ae254?w=1920&q=80";
+const HERO_IMG = "https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&w=1920";
 
 export default function HeroSection() {
+  const [showImage, setShowImage] = useState(true);
+
   return (
     <section className="relative h-screen w-full overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img
-          src={HERO_IMG}
-          alt="Stadium at night under floodlights"
-          className="h-full w-full object-cover opacity-40"
-        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(250,204,21,0.18),_transparent_32%),linear-gradient(135deg,_#050505,_#111827_45%,_#020617)]" />
+        {showImage && (
+          <img
+            src={HERO_IMG}
+            alt=""
+            aria-hidden="true"
+            onError={() => setShowImage(false)}
+            className="h-full w-full object-cover opacity-40"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background" />
       </div>
 
@@ -32,7 +39,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <span className="inline-block font-mono text-sm tracking-[0.3em] text-primary uppercase mb-4">
-            Ranking Definitivo
+            Vitrine de Anúncios
           </span>
         </motion.div>
 
@@ -42,9 +49,9 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="font-heading font-black text-4xl md:text-6xl lg:text-8xl uppercase leading-[0.9] tracking-tight max-w-5xl"
         >
-          Os 25 Estrangeiros Que{' '}
-          <span className="text-primary">Brilharam</span>{' '}
-          No Futebol Brasileiro
+          Conteúdo Esportivo Com{' '}
+          <span className="text-primary">Espaços de Anúncio</span>{' '}
+          em Destaque
         </motion.h1>
 
         <motion.p
@@ -53,8 +60,8 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="font-body text-lg md:text-xl text-muted-foreground max-w-2xl mt-8 leading-relaxed"
         >
-          Muitos atletas internacionais deixaram sua marca no futebol nacional. 
-          Confira o ranking dos melhores jogadores estrangeiros de todos os tempos.
+          Página leve com 15 destaques editoriais e formatos prontos para banners,
+          popup, sticky e inserções entre blocos.
         </motion.p>
 
         <motion.div
