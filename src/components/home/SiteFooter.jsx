@@ -38,12 +38,6 @@ export default function SiteFooter() {
           <span className="font-mono text-[10px] text-muted-foreground/50 tracking-widest uppercase">
             © {new Date().getFullYear()} Futebol Lendas. Todos os direitos reservados.
           </span>
-          <div className="flex items-center gap-1">
-            <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            <span className="font-mono text-[10px] text-accent tracking-widest uppercase">
-              Live
-            </span>
-          </div>
         </div>
       </div>
     </footer>
