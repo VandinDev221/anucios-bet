@@ -1,8 +1,8 @@
 # Anúncios Bet — Futebol Lendas
 
-Site de ranking de jogadores estrangeiros no futebol brasileiro, com painel local para configurar slots de anúncios.
+Site com vitrine esportiva e painel para configurar slots de anúncios.
 
-## Rodar localmente (sem Base44)
+## Rodar localmente
 
 ```bash
 npm install
@@ -11,27 +11,55 @@ npm run dev
 
 Abra `http://localhost:5173`.
 
-### Credenciais do admin (opcional)
+No desenvolvimento local, os anúncios ficam no `localStorage` do navegador.
 
-Copie `.env.example` para `.env` e ajuste se quiser:
+## Deploy na Vercel (anúncios compartilhados)
+
+Os anúncios precisam ficar em um banco compartilhado para todos os visitantes verem a mesma configuração.
+
+### 1. Criar Redis na Vercel
+
+No painel do projeto:
+
+1. Vá em **Marketplace** → **Storage** → **Upstash Redis**
+2. Instale e conecte ao projeto
+
+A Vercel injeta automaticamente `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`.
+
+### 2. Configurar variáveis de ambiente
+
+No projeto Vercel, adicione:
 
 ```
-VITE_ADMIN_EMAIL=admin@local.dev
-VITE_ADMIN_PASSWORD=admin123
+ADMIN_EMAIL=seu-email@exemplo.com
+ADMIN_PASSWORD=sua-senha-forte
+ADMIN_JWT_SECRET=uma-chave-secreta-longa
 ```
 
-Login em `/#/login`. O painel de anúncios fica protegido em `/#/admin/ads`.
+### 3. Fazer deploy
 
-### O que mudou
+```bash
+npm run build
+```
 
-- **Dados dos jogadores**: arquivo estático `src/lib/playersData.js`
-- **Anúncios (AdSlot)**: persistidos no `localStorage` do navegador
-- **Autenticação**: login local simples (sem OAuth/Base44)
+Ou conecte o repositório GitHub na Vercel.
+
+### Rotas
+
+| Rota | Descrição |
+|------|-----------|
+| `/` | Site público |
+| `/#/login` | Login do admin |
+| `/#/admin/ads` | Painel protegido |
+
+### Por que antes só você via os anúncios?
+
+Os anúncios estavam salvos no `localStorage` do seu navegador. Cada visitante tinha um armazenamento separado. Agora, em produção, eles ficam na API `/api/ad-slots` com **Upstash Redis**.
 
 ## Scripts
 
-| Comando        | Descrição              |
-|----------------|------------------------|
-| `npm run dev`  | Servidor de desenvolvimento |
-| `npm run build`| Build de produção      |
-| `npm run preview` | Preview do build    |
+| Comando | Descrição |
+|---------|-----------|
+| `npm run dev` | Desenvolvimento local |
+| `npm run build` | Build de produção |
+| `npm run preview` | Preview do build |
