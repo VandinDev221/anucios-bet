@@ -75,11 +75,16 @@ async function apiFetch(path, options = {}) {
   return response.json();
 }
 
+function isLocalToken(token) {
+  return !token || token === 'local-token';
+}
+
 async function listAdSlots() {
   try {
     return await apiFetch('/api/ad-slots');
   } catch (error) {
     if (useLocalFallback()) return getLocalAdSlots();
+    if (error.status === 500 || error.status === 503) return [];
     throw error;
   }
 }
@@ -141,11 +146,19 @@ export const api = {
   auth: {
     me: async () => {
       const token = localStorage.getItem(AUTH_TOKEN_KEY);
-      if (!token) throw localAuthError('Não autenticado');
+      if (isLocalToken(token)) {
+        if (token === 'local-token' && !import.meta.env.DEV) {
+          clearAuth();
+        }
+        throw localAuthError('Não autenticado');
+      }
 
       try {
         return await apiFetch('/api/auth/me');
       } catch (error) {
+        if (error.status === 401 && !import.meta.env.DEV) {
+          clearAuth();
+        }
         if (useLocalFallback()) {
           const user = getStoredUser();
           if (user) return user;
